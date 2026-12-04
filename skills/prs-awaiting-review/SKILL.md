@@ -54,8 +54,10 @@ Keep a PR only when it has a review request. Drop it when:
   notes as apply, or none:
   - `changes requested` when `reviewDecision` is `CHANGES_REQUESTED`.
   - For a reviewer who has reviewed before, judge the commits after their last
-    review: `re-review: only merged main and resolved conflicts` when every one
-    is a merge of main (two parents), otherwise `re-review: changes committed`.
+    review:
+    - none: `re-review: no new commits`
+    - every one has two parents: `re-review: only merge commits`
+    - otherwise: `re-review: changes committed`
 
 Give the list in the final message inside a fenced `markdown` code block, so the
 raw link syntax survives copying from the terminal.
