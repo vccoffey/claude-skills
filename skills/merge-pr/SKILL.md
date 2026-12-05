@@ -1,8 +1,9 @@
 ---
 name: merge-pr
 description:
-  Merge a pull request. Use whenever a PR is to be merged, whether asked
-  directly or as the last step of another skill. Not for PRs opened by bots.
+  Merge a pull request, stacked or not. Use whenever a PR is to be merged,
+  whether asked directly or as the last step of another skill. Not for PRs
+  opened by bots.
 ---
 
 # Merge PR
@@ -13,6 +14,10 @@ description:
 - Merge only where the user's instructions allow it. A repo whose PRs need an
   approving review is merged only once the PR has one; until then, stop and say
   so.
+- A PR is stacked when `gh api repos/{owner}/{repo}/pulls/<n> --jq .stack` is
+  not `null` (a `gh stack`, the github/gh-stack extension). Merging it also
+  merges every PR below it in the stack, so each of those must be one the user
+  asked to merge, and must have its approving review where the repo needs one.
 
 ## Steps
 
@@ -28,4 +33,16 @@ description:
    user-facing changes first and technical detail after. Leave out notes about
    how the PR was produced, such as review findings and whether they were fixed
    or skipped; those stay in the PR description.
+
+   A stacked PR is merged with `gh stack merge <n> --squash --yes` instead, in
+   one all-or-nothing step with the PRs below it. It cannot set a message:
+   GitHub writes each squash commit from the repo's squash setting
+   (`squash_merge_commit_title` and `squash_merge_commit_message` from
+   `gh api repos/{owner}/{repo}`). Before merging, tell the user the title and
+   body that setting will produce, so they can edit the PR description first.
+   Push any unpushed work on the branches above it first: once it merges, GitHub
+   keeps the PRs above open, retargets the lowest to the trunk and rebases their
+   branches. Then bring each local copy of those branches in line: `git fetch`,
+   and on each, `git reset --keep origin/<branch>`.
+
 5. Report what merged.
