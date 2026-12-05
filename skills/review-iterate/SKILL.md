@@ -59,9 +59,15 @@ for review or merge it if asked.
     verdict), retry once, then surface it. Fix every other failing check
     (linters, tests) directly: `gpush fix` first for formatting and lint,
     `gpush run <name>` to re-run one check. Never edit `gpushrc.yml` to weaken a
-    check. Leave failures that predate this work, but report them.
+    check.
 
-    d. Make the fixes on your own. If your code is correct and the instructions
+    d. For reported failures that predate this work, fix them when the fix is
+    safe: what a user sees and can do stays the same, and the tests around the
+    code still pass. Rewriting how the code works inside is fine. Report instead
+    a fix that would change what a user sees or can do, or whose consequences
+    you cannot check.
+
+    e. Make the fixes on your own. If your code is correct and the instructions
     in the gpush output should not be followed, document the reasons in the
     commit message. Before every gpush round, fold each fix into the unpushed
     commit it belongs to (amend, or a fixup commit and autosquash rebase). Never
