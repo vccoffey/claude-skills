@@ -30,15 +30,21 @@ for review or merge it if asked.
       checked out in the main checkout and that the server is running.
 
 3.  Complete the task. Prefer mattpocock-skills:tdd as your methodology, but you
-    may also use in-browser testing or another workflow as appropriate. Decide
-    the rest yourself.
+    may also use in-browser testing, throwaway tests, or another workflow as
+    appropriate. Decide the rest yourself.
     - Follow the repo's own instructions (CLAUDE.md, AGENTS.md, memory).
     - Check the local development database, if there is one. It is probably a
       copy of production data, and code should be built for real data, not
       hypothetical data.
-    - When you think you are complete, make one or more git commits with a
-      detailed explanation of the code changes and their purpose. Document
-      anything unusual in the git commit message.
+    - When you think you are complete,
+      - Weigh each test added during development against the time it adds to
+        every suite run. Keep it only if it guards behaviour likely to break and
+        that no faster test already covers. Otherwise fold its assertions into
+        an existing example, or delete it. Do not keep css/style tests unless
+        special circumstances indicate that.
+      - Make one or more git commits with a detailed explanation of the code
+        changes and their purpose. Document anything unusual in the git commit
+        message.
 
 4.  gpush loop. Repeat the following as many times as necessary.
 
