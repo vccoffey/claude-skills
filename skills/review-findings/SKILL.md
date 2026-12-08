@@ -2,7 +2,8 @@
 name: review-findings
 description: >-
   Review a PR, branch or diff, or triage review findings handed in (gpush AI
-  review output), into classified findings: critical, bug, nit, future. Use when reviewing code or acting on review findings.
+  review output), into classified findings: critical, bug, nit, future. Use when
+  reviewing code or acting on review findings.
 ---
 
 # Review findings
@@ -74,8 +75,8 @@ and other machine-generated files.
 ## Report
 
 When another skill invoked this one, its classified findings are that skill's
-input: skip the table and go straight on, in the same turn, to the caller's
-next step.
+input: skip the table and go straight on, in the same turn, to the caller's next
+step.
 
 One markdown table, sorted critical, bug, nit, future:
 
