@@ -40,9 +40,18 @@ description:
    (`squash_merge_commit_title` and `squash_merge_commit_message` from
    `gh api repos/{owner}/{repo}`). Before merging, tell the user the title and
    body that setting will produce, so they can edit the PR description first.
-   Push any unpushed work on the branches above it first: once it merges, GitHub
-   keeps the PRs above open, retargets the lowest to the trunk and rebases their
-   branches. Then bring each local copy of those branches in line: `git fetch`,
-   and on each, `git reset --keep origin/<branch>`.
+
+   Once it merges, GitHub keeps the PRs above open, retargets the lowest to the
+   trunk and rebases their branches, giving each a new head. So, before merging:
+   - Check whether the base branch dismisses stale approvals:
+     `dismiss_stale_reviews` in its branch protection, or
+     `dismiss_stale_reviews_on_push` in its rulesets. If it does, every open PR
+     above will lose its approval: tell the user which ones. If you can't read
+     either setting, say so; don't assume.
+   - In a separate step, check each branch above for commits its remote lacks.
+     Push them first, or if they aren't yours to push, stop and report them.
+
+   After it merges, bring each local copy of those branches in line:
+   `git fetch`, and on each, `git reset --keep origin/<branch>`.
 
 5. Report what merged.

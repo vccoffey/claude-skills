@@ -50,14 +50,11 @@ Keep a PR only when it has a review request. Drop it when:
   count, largest first. A PR with several reviewers appears under each.
 - Put a blank line before and after every heading.
 - Within a group, newest `createdAt` first.
-- One list item per PR: `- [repo#number](url) title · note · note`, with as many
-  notes as apply, or none:
-  - `changes requested` when `reviewDecision` is `CHANGES_REQUESTED`.
-  - For a reviewer who has reviewed before, judge the commits after their last
-    review:
-    - none: `re-review: no new commits`
-    - every one has two parents: `re-review: only merge commits`
-    - otherwise: `re-review: changes committed`
+- One list item per PR: `- [repo#number](url) title`. For a reviewer who has
+  reviewed before, add ` · note`, judged by the commits after their last review:
+  - none: `re-review: no new commits`
+  - every one has two parents: `re-review: only merge commits`
+  - otherwise: `re-review: changes committed`
 
 Give the list in the final message inside a fenced `markdown` code block, so the
 raw link syntax survives copying from the terminal.
